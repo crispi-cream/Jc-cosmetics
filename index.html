@@ -270,20 +270,6 @@ async function submitOrder(event){
    submitButton.textContent='CONTINUAR Y GENERAR PEDIDO';
  }
 }
- const name=document.getElementById('customerName').value.trim();
- const email=document.getElementById('customerEmail').value.trim();
- const city=document.getElementById('customerCity').value.trim();
- const notes=document.getElementById('customerNotes').value.trim();
- const payment=document.querySelector('input[name="payment"]:checked')?.value || 'No especificado';
- const total=cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id).price*x.qty,0);
- const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name} x${x.qty}: ${money(p.price*x.qty)}`}).join('\n');
- const order=`PEDIDO DEMOSTRATIVO — J.C COSMETICS\nNombre: ${name}\nCorreo: ${email}\nCiudad: ${city}\nProductos:\n${lines}\nSubtotal: ${money(total)}\nPago elegido: ${payment}\nNotas: ${notes || 'Sin notas'}\n\nEste pedido es una consulta escolar; no se ha realizado ningún cobro.`;
- const chosen=payment.toLowerCase().includes('mercado pago')?'Mercado Pago (modo demostración)':payment;
- alert(`¡Listo, ${name}!\n\nSe generó tu pedido de prueba.\nMétodo elegido: ${chosen}.\nTotal estimado: ${money(total)}\n\nNo se realizó ningún pago real. Copiaremos el resumen para que puedas compartirlo por Instagram.`);
- if(navigator.clipboard?.writeText){navigator.clipboard.writeText(order).then(()=>alert('Resumen copiado. Pégalo en un mensaje de Instagram para completar la simulación.')).catch(()=>{});}
- window.open('https://www.instagram.com/j.c_cosmetics_c.j/','_blank','noopener');
- cart=[];saveCart();updateCart();closeCart();document.getElementById('checkoutForm').reset();
-}
 document.getElementById('year').textContent=new Date().getFullYear();
 renderProducts();updateCart();
 </script>
