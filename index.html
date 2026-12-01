@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7c4d8">
+  <meta name="description" content="J.C Cosmetics — encuentra tus favoritos de maquillaje y belleza.">
+  <title>J.C Cosmetics | Belleza en cada detalle</title>
+  <style>
+    :root{--pink:#ed83b2;--pink2:#f8d9e6;--pale:#fff7fa;--ink:#30232b;--muted:#806d77;--white:#fff;--line:#f0dce5}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--pale);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .announcement{background:#382832;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.12em}
+    header{position:sticky;top:0;z-index:10;background:#fffafcdd;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Georgia,serif;font-weight:bold;font-size:24px;letter-spacing:.08em}.brand span{color:var(--pink)}
+    .links{display:flex;gap:27px;font-size:13px;color:#614d58}.links a:hover{color:#d34e8b}
+    .cart-button{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 15px;color:var(--ink)}
+    .count{display:inline-grid;place-items:center;background:var(--pink);color:white;border-radius:50%;width:21px;height:21px;font-size:11px;margin-left:5px}
+    .hero{max-width:1160px;margin:26px auto 0;padding:0 22px}
+    .hero-inner{min-height:470px;border-radius:25px;overflow:hidden;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,#f9dce8 0%,#f9dce8dd 44%,#f9dce833 100%),url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .hero-copy{padding:55px;max-width:570px;position:relative}
+    .eyebrow{font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:#a34b73;font-weight:bold}
+    h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,70px);line-height:1.02;margin:17px 0;color:#3c2933;font-weight:500}
+    .hero p{max-width:390px;color:#684f5b;line-height:1.7;font-size:15px}
+    .primary{display:inline-block;background:#382832;color:white;border:0;border-radius:30px;padding:14px 23px;margin-top:16px;font-size:12px;letter-spacing:.1em}
+    .primary:hover{background:#d85d96}
+    section{max-width:1160px;margin:0 auto;padding:75px 22px}
+    .section-head{text-align:center;margin-bottom:30px}.section-head h2{font:500 38px Georgia,serif;margin:10px 0}.section-head p{color:var(--muted);font-size:14px}
+    .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:25px 0 30px}
+    .filter{border:1px solid var(--line);background:white;color:#6c5360;border-radius:30px;padding:9px 17px;font-size:12px}
+    .filter.active,.filter:hover{background:var(--pink);border-color:var(--pink);color:white}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+    .product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #8b4e6c18}
+    .product img{width:100%;height:220px;object-fit:cover;background:#f7e5ed}
+    .product-info{padding:15px}.tag{font-size:10px;letter-spacing:.12em;color:#cf6494;text-transform:uppercase}
+    .product h3{font:500 18px Georgia,serif;margin:8px 0}.desc{font-size:12px;color:var(--muted);min-height:32px;line-height:1.4}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:8px}
+    .price{font-weight:bold;font-size:14px}.add{border:0;background:#f8d9e6;color:#713d56;border-radius:25px;padding:9px 12px;font-size:11px}.add:hover{background:var(--pink);color:white}
+    .story{background:#f8e2eb;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+    .story img{width:100%;height:100%;min-height:300px;object-fit:cover}
+    .story-copy{padding:45px;align-self:center}.story-copy h2{font:500 36px Georgia,serif;margin:12px 0}.story-copy p{color:#715b66;line-height:1.8;font-size:14px}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+    .benefit{background:white;border:1px solid var(--line);border-radius:14px;text-align:center;padding:22px 12px}.benefit b{display:block;font:500 17px Georgia,serif;margin:8px}.benefit span{font-size:12px;color:var(--muted)}
+    footer{background:#382832;color:#fff;padding:42px 22px;text-align:center}footer .brand{font-size:22px}footer p{color:#e7cbd7;font-size:12px;line-height:1.8}
+    .social{display:inline-block;border:1px solid #9d7a8c;border-radius:25px;padding:10px 17px;margin:8px;font-size:12px}
+    .legal-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:18px 0}.legal-links a{font-size:12px;color:#f4cddd;text-decoration:underline}
+    .checkout-form{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.checkout-form h3{font:500 21px Georgia,serif;margin:8px 0 14px}
+    .field{display:block;margin:10px 0;font-size:12px;color:#674e5b}.field input,.field textarea,.field select{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;font:14px Arial;color:var(--ink)}
+    .pay-option{display:flex;gap:9px;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;font-size:12px}.pay-option input{accent-color:var(--pink);margin-top:2px}
+    .legal-section{padding-top:28px;padding-bottom:35px}.legal-card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}.legal-card h3{font:500 24px Georgia,serif;margin:0 0 12px}.legal-card p,.legal-card li{font-size:13px;color:#6f5964;line-height:1.75}
+    .demo-label{display:inline-block;background:#fff0f6;color:#a34470;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:bold;letter-spacing:.06em;margin:6px 0}
+    .overlay{position:fixed;inset:0;background:#21151d88;z-index:30;display:none}.overlay.show{display:block}
+    .drawer{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#fff9fc;padding:24px;overflow:auto}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+    .drawer h2{font:500 27px Georgia,serif;margin:0}.close{border:0;background:transparent;font-size:27px}
+    .cart-line{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+    .cart-line img{width:65px;height:65px;object-fit:cover;border-radius:10px}.cart-line b{font:500 15px Georgia,serif}.cart-line small{display:block;color:var(--muted);margin-top:5px}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:23px;height:23px}
+    .remove{border:0;background:none;color:#b44e7d;font-size:11px;margin-top:5px}
+    .total{display:flex;justify-content:space-between;font-weight:bold;margin:22px 0}
+    .checkout{width:100%;border:0;background:#382832;color:white;border-radius:28px;padding:15px;font-size:12px;letter-spacing:.08em}
+    .empty{text-align:center;color:var(--muted);padding:45px 10px;font-size:14px}
+    .notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+    @media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-inner{min-height:430px;background-position:60% center}.hero-copy{padding:35px}.links{gap:13px}}
+    @media(max-width:560px){.nav{padding:13px 16px}.brand{font-size:19px}.links{display:none}.hero{padding:0 13px;margin-top:13px}.hero-inner{min-height:440px;background-position:62% center}.hero-copy{padding:25px;background:#f9dce8bb;max-width:100%}section{padding:55px 15px}.section-head h2{font-size:32px}.products{gap:10px}.product img{height:165px}.product-info{padding:11px}.product h3{font-size:16px}.product-bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.story{grid-template-columns:1fr}.story img{min-height:220px;max-height:240px}.story-copy{padding:27px}.benefits{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="announcement">UN TOQUE DE COLOR, UN MONTÓN DE ACTITUD ✨</div>
+  <header><nav class="nav">
+    <a class="brand" href="#">J.C <span>COSMETICS</span></a>
+    <div class="links"><a href="#inicio">INICIO</a><a href="#catalogo">CATÁLOGO</a><a href="#nosotros">NOSOTROS</a><a href="#politicas">POLÍTICAS</a><a href="#contacto">CONTACTO</a></div>
+    <button class="cart-button" onclick="openCart()">Mi bolsa <span class="count" id="cartCount">0</span></button>
+  </nav></header>
+
+  <main>
+    <div class="hero" id="inicio"><div class="hero-inner">
+      <div class="hero-copy"><div class="eyebrow">Belleza en cada detalle</div>
+        <h1>Tu belleza,<br>tu manera. <span style="color:#d65d96">♡</span></h1>
+        <p>Descubre tus nuevos favoritos de maquillaje. Productos para expresar tu estilo y brillar todos los días.</p>
+        <a class="primary" href="#catalogo">DESCUBRIR PRODUCTOS</a>
+      </div>
+    </div></div>
+
+    <section id="catalogo">
+      <div class="section-head"><div class="eyebrow">J.C COSMETICS</div><h2>Encuentra tus favoritos</h2><p>Una selección de belleza hecha para ti.</p></div>
+      <div class="filters">
+        <button class="filter active" onclick="filterProducts('todos',this)">Todos</button>
+        <button class="filter" onclick="filterProducts('labios',this)">Labios</button>
+        <button class="filter" onclick="filterProducts('rostro',this)">Rostro</button>
+        <button class="filter" onclick="filterProducts('ojos',this)">Ojos</button>
+        <button class="filter" onclick="filterProducts('accesorios',this)">Accesorios</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section id="nosotros">
+      <div class="story">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=85" alt="Productos de belleza y maquillaje" onerror="imageError(this,'J.C Cosmetics')">
+        <div class="story-copy"><div class="eyebrow">Un poquito de amor propio</div><h2>La belleza está en los detalles.</h2><p>En J.C Cosmetics creemos que el maquillaje es una forma de expresión. Queremos acompañarte a encontrar esos productos que te hacen sentir segura, creativa y auténtica.</p><a class="primary" href="#catalogo">VER CATÁLOGO</a></div>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><div>💗</div><b>Elige tus favoritos</b><span>Explora nuestro catálogo.</span></div>
+        <div class="benefit"><div>🛍️</div><b>Arma tu bolsa</b><span>Agrega los productos que te gusten.</span></div>
+        <div class="benefit"><div>💌</div><b>Haz tu pedido</b><span>Envíanos tu selección por Instagram.</span></div>
+      </div>
+    </section>
+    <section class="legal-section" id="politicas">
+      <div class="section-head"><div class="eyebrow">COMPRA CON CONFIANZA</div><h2>Información de compra</h2><p>Conoce nuestras condiciones y políticas antes de realizar tu pedido.</p></div>
+      <div class="legal-card" id="terminos"><h3>Términos y condiciones</h3>
+        <p><b>1. Uso del sitio.</b> J.C Cosmetics presenta un catálogo demostrativo de productos de belleza. Al navegar y utilizar el carrito, la persona visitante acepta estas condiciones.</p>
+        <p><b>2. Precios y disponibilidad.</b> Los precios se muestran en pesos mexicanos (MXN) y pueden cambiar. La existencia, el costo de envío y el total definitivo se confirman antes de aceptar cualquier compra.</p>
+        <p><b>3. Pedidos.</b> Agregar productos al carrito no constituye una compra confirmada. El pedido queda sujeto a confirmación por parte de J.C Cosmetics mediante Instagram.</p>
+        <p><b>4. Pagos.</b> Las opciones de pago de esta página son simulaciones escolares. No se solicitan datos bancarios, números de tarjeta, contraseñas ni códigos de seguridad y no se procesa ningún cobro.</p>
+        <p><b>5. Entregas.</b> La forma, fecha, zona y costo de entrega se acuerdan directamente con la persona compradora antes de confirmar el pedido.</p>
+        <p><b>6. Cambios en las condiciones.</b> Estas condiciones pueden actualizarse para mejorar la información y experiencia de compra. La versión vigente será la publicada en esta sección.</p>
+      </div>
+      <div class="legal-card" id="devoluciones"><h3>Política de cambios y devoluciones</h3>
+        <ul>
+          <li>Para solicitar una revisión, escribe por Instagram dentro de los 3 días naturales posteriores a recibir el producto e incluye tu número de pedido y una descripción del inconveniente.</li>
+          <li>Por higiene y seguridad, no se aceptan devoluciones de cosméticos abiertos, usados, probados o sin su sello original, salvo que el producto haya llegado dañado o sea incorrecto.</li>
+          <li>Los artículos sin usar, cerrados y en su empaque original podrán ser evaluados para cambio dentro de los 5 días naturales posteriores a la entrega.</li>
+          <li>Si el pedido llega incompleto, equivocado o con daño atribuible al envío, J.C Cosmetics revisará el caso y acordará una reposición o solución con la persona compradora.</li>
+          <li>Los costos de devolución por cambio de opinión correrán a cargo de la persona compradora. Si el error fue nuestro, se acordará una solución sin costo adicional.</li>
+          <li>Los reembolsos aprobados se realizarían por el mismo medio de pago utilizado y se coordinarían directamente. En esta demostración escolar no se realizan reembolsos reales.</li>
+        </ul>
+        <p>Estas políticas son un ejemplo ficticio elaborado para un proyecto escolar y deberán revisarse antes de utilizarse en una tienda real.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="brand">J.C <span style="color:#f49bc2">COSMETICS</span></div>
+    <p>Belleza • Maquillaje • Cosméticos<br>Puebla, México 🇲🇽</p>
+    <a class="social" href="https://www.instagram.com/j.c_cosmetics_c.j/" target="_blank" rel="noopener">VISÍTANOS EN INSTAGRAM @j.c_cosmetics_c.j</a>
+    <div class="legal-links"><a href="#terminos">Términos y condiciones</a><a href="#devoluciones">Cambios y devoluciones</a><a href="#politicas">Políticas de compra</a></div>
+    <p>© <span id="year"></span> J.C Cosmetics. Todos los derechos reservados.</p>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+    <aside class="drawer">
+      <div class="drawer-head"><h2>Tu bolsa ♡</h2><button class="close" onclick="closeCart()">×</button></div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" hidden>
+        <div class="total"><span>Subtotal</span><span id="subtotal">$0.00 MXN</span></div>
+        <p class="notice">El envío se cotiza por separado. El total final se confirma antes de aceptar el pedido.</p>
+        <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)">
+          <h3>Datos para tu pedido</h3>
+          <label class="field">Nombre completo<input id="customerName" required maxlength="70" autocomplete="name" placeholder="Tu nombre"></label>
+          <label class="field">Correo electrónico<input id="customerEmail" type="email" required autocomplete="email" placeholder="tunombre@correo.com"></label>
+          <label class="field">Ciudad y estado<input id="customerCity" required maxlength="90" placeholder="Ej. Puebla, Puebla"></label>
+          <label class="field">Notas de entrega (opcional)<textarea id="customerNotes" rows="2" maxlength="250" placeholder="Referencias o comentarios"></textarea></label>
+          <h3>Forma de pago</h3>
+          <label class="pay-option"><input type="radio" name="payment" value="Mercado Pago (simulación)" checked><span><b>Mercado Pago</b><br>Simulación visual para el proyecto. No abre una pasarela real ni cobra dinero.</span></label>
+          <label class="pay-option"><input type="radio" name="payment" value="Transferencia bancaria (simulada)"><span><b>Transferencia bancaria</b><br>Opción demostrativa; no se muestran cuentas ni se solicita comprobante.</span></label>
+          <label class="pay-option"><input type="radio" name="payment" value="Pago contra entrega (simulado)"><span><b>Pago contra entrega</b><br>Opción ficticia sujeta a confirmación de disponibilidad.</span></label>
+          <label class="pay-option"><input type="checkbox" id="acceptTerms" required><span>Acepto los <a href="#terminos" target="_blank"><u>términos y condiciones</u></a> y la <a href="#devoluciones" target="_blank"><u>política de devoluciones</u></a>.</span></label>
+          <button class="checkout" type="submit">CONTINUAR Y GENERAR PEDIDO</button>
+        </form>
+        <p class="notice"><b>Modo escolar:</b> Mercado Pago y los demás métodos son ficticios. No introduzcas datos de tarjeta ni información bancaria.</p>
+      </div>
+    </aside>
+  </div>
+
+<script>
+const products = [
+ {id:1,name:"Gloss Rosé",category:"labios",price:89,desc:"Brillo labial con acabado luminoso.",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Rubor Pink",category:"rostro",price:115,desc:"Un toque de color para tus mejillas.",img:"https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"Paleta Nude",category:"ojos",price:159,desc:"Tonos versátiles para crear tu look.",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Brochas Soft",category:"accesorios",price:129,desc:"Accesorios para aplicar tu maquillaje.",img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"Labial Pink",category:"labios",price:99,desc:"Color para acompañar cualquier ocasión.",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"Base Natural",category:"rostro",price:189,desc:"Acabado natural para tu rutina.",img:"https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=700&q=80"},
+ {id:7,name:"Máscara de pestañas",category:"ojos",price:109,desc:"Un básico para destacar tu mirada.",img:"https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=700&q=80"},
+ {id:8,name:"Cosmetiquera",category:"accesorios",price:139,desc:"Lleva tus esenciales a donde vayas.",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"}
+];
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('jcCosmeticsCart') || '[]'); if (!Array.isArray(cart)) cart = []; } catch { cart = []; }
+const money = n => '$'+n.toFixed(2)+' MXN';
+function saveCart(){try{localStorage.setItem('jcCosmeticsCart',JSON.stringify(cart))}catch(e){}}
+function fallbackImage(label){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"><rect width="100%" height="100%" fill="#f8d9e6"/><circle cx="350" cy="285" r="125" fill="#fff7fa"/><path d="M280 350h140l-18 115H298z" fill="#ed83b2"/><text x="350" y="545" text-anchor="middle" font-family="Georgia" font-size="30" fill="#61384d">J.C COSMETICS</text><text x="350" y="590" text-anchor="middle" font-family="Arial" font-size="22" fill="#806d77">${String(label).replace(/[&<>"']/g,'')}</text></svg>`;return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}
+function imageError(img,label){img.onerror=null;img.src=fallbackImage(label)}
+function renderProducts(category='todos'){
+ const list=products.filter(p=>category==='todos'||p.category===category);
+ document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="imageError(this,'${p.name}')"><div class="product-info"><div class="tag">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">AGREGAR +</button></div></div></article>`).join('');
+}
+function filterProducts(cat,btn){document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProducts(cat)}
+function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();updateCart();openCart()}
+function updateCart(){
+ document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ const box=document.getElementById('cartItems'),summary=document.getElementById('cartSummary');
+ if(!cart.length){box.innerHTML='<div class="empty">Tu bolsa está esperando tus favoritos. ♡</div>';summary.hidden=true;saveCart();return}
+ summary.hidden=false;
+ box.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-line"><img src="${p.img}" alt=""><div><b>${p.name}</b><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><div><b>${money(p.price*x.qty)}</b><br><button class="remove" onclick="removeItem(${p.id})">Quitar</button></div></div>`}).join('');
+ const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);document.getElementById('subtotal').textContent=money(total);saveCart();
+}
+function changeQty(id,n){const x=cart.find(i=>i.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(i=>i.id!==id)}saveCart();updateCart()}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);saveCart();updateCart()}
+function openCart(){document.getElementById('overlay').classList.add('show');document.body.style.overflow='hidden';updateCart()}
+function closeCart(){document.getElementById('overlay').classList.remove('show');document.body.style.overflow=''}
+function submitOrder(event){
+ event.preventDefault();
+ if(!cart.length){alert('Tu bolsa está vacía.');return}
+ const name=document.getElementById('customerName').value.trim();
+ const email=document.getElementById('customerEmail').value.trim();
+ const city=document.getElementById('customerCity').value.trim();
+ const notes=document.getElementById('customerNotes').value.trim();
+ const payment=document.querySelector('input[name="payment"]:checked')?.value || 'No especificado';
+ const total=cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id).price*x.qty,0);
+ const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name} x${x.qty}: ${money(p.price*x.qty)}`}).join('\n');
+ const order=`PEDIDO DEMOSTRATIVO — J.C COSMETICS\nNombre: ${name}\nCorreo: ${email}\nCiudad: ${city}\nProductos:\n${lines}\nSubtotal: ${money(total)}\nPago elegido: ${payment}\nNotas: ${notes || 'Sin notas'}\n\nEste pedido es una consulta escolar; no se ha realizado ningún cobro.`;
+ const chosen=payment.toLowerCase().includes('mercado pago')?'Mercado Pago (modo demostración)':payment;
+ alert(`¡Listo, ${name}!\n\nSe generó tu pedido de prueba.\nMétodo elegido: ${chosen}.\nTotal estimado: ${money(total)}\n\nNo se realizó ningún pago real. Copiaremos el resumen para que puedas compartirlo por Instagram.`);
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(order).then(()=>alert('Resumen copiado. Pégalo en un mensaje de Instagram para completar la simulación.')).catch(()=>{});}
+ window.open('https://www.instagram.com/j.c_cosmetics_c.j/','_blank','noopener');
+ cart=[];saveCart();updateCart();closeCart();document.getElementById('checkoutForm').reset();
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+renderProducts();updateCart();
+</script>
+</body>
+</html>
