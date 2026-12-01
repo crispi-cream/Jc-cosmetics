@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | J.C Cosmetics</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff1f5;
+      color: #54313e;
+      margin: 0;
+      padding: 25px;
+    }
+    main {
+      max-width: 950px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+    }
+    h1 { color: #c34f78; }
+    input, button, select {
+      padding: 11px;
+      margin: 6px 0;
+      border: 1px solid #e6b5c7;
+      border-radius: 8px;
+    }
+    button {
+      background: #c34f78;
+      color: white;
+      cursor: pointer;
+      border: 0;
+    }
+    .order {
+      border: 1px solid #f0cbd8;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    .hidden { display: none; }
+    #message { color: #a02d58; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>J.C Cosmetics</h1>
+  <h2>Panel privado de pedidos</h2>
+
+  <section id="login">
+    <p>Inicia sesión como administradora.</p>
+    <input id="email" type="email" placeholder="Correo" autocomplete="username">
+    <br>
+    <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
+    <br>
+    <button id="loginButton">Iniciar sesión</button>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <button id="refreshButton">Actualizar pedidos</button>
+    <button id="logoutButton">Cerrar sesión</button>
+    <div id="orders"></div>
+  </section>
+
+  <p id="message"></p>
+</main>
+
+<script>
+const SUPABASE_URL = "https://fklnjrzzucsdrovxhhuq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FTGgLWyYU89fbar94a7Vtw_E4M6a4Hg";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const orders = document.getElementById("orders");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+async function checkSession() {
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    login.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    await loadOrders();
+  } else {
+    login.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+  }
+}
+
+document.getElementById("loginButton").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showMessage("No se pudo iniciar sesión. Revisa tus datos.");
+    return;
+  }
+
+  showMessage("");
+  await checkSession();
+};
+
+async function loadOrders() {
+  orders.replaceChildren();
+  showMessage("Cargando pedidos...");
+
+  const { data, error } = await db
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    showMessage("No se pudieron consultar los pedidos. Verifica los permisos de administrador.");
+    return;
+  }
+
+  showMessage(data.length ? "" : "Todavía no hay pedidos.");
+
+  data.forEach(order => {
+    const card = document.createElement("article");
+    card.className = "order";
+
+    const title = document.createElement("h3");
+    title.textContent = "Pedido " + order.id;
+    card.append(title);
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Cliente: " + order.customer_name +
+      " | Correo: " + order.customer_email +
+      " | Ciudad: " + order.customer_city;
+    card.append(details);
+
+    const products = document.createElement("pre");
+    products.textContent = JSON.stringify(order.items, null, 2);
+    card.append(products);
+
+    const total = document.createElement("p");
+    total.textContent = "Total: $" + order.total;
+    card.append(total);
+
+    const status = document.createElement("select");
+
+    ["Nuevo", "En proceso", "Enviado", "Entregado", "Cancelado"]
+      .forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        status.append(option);
+      });
+
+    status.value = order.status;
+
+    const save = document.createElement("button");
+    save.textContent = "Guardar estado";
+
+    save.onclick = async () => {
+      const { error } = await db
+        .from("orders")
+        .update({ status: status.value })
+        .eq("id", order.id);
+
+      showMessage(error
+        ? "No se pudo actualizar el pedido."
+        : "Estado actualizado correctamente."
+      );
+    };
+
+    card.append(status, save);
+    orders.append(card);
+  });
+}
+
+document.getElementById("refreshButton").onclick = loadOrders;
+
+document.getElementById("logoutButton").onclick = async () => {
+  await db.auth.signOut();
+  orders.replaceChildren();
+  showMessage("Sesión cerrada.");
+  await checkSession();
+};
+
+db.auth.onAuthStateChange(() => {
+  checkSession();
+});
+
+checkSession();
+</script>
+</body>
+</html>
